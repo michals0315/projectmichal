@@ -1,0 +1,668 @@
+/* ==========================================================================
+   קובץ עיצוב ראשי משותף לכל דפי האתר - MAGNOLIA (ללא JavaScript)
+   כולל משתני CSS, Flexbox, Grid, Position, אנימציות, Media Queries,
+   חלון מוגדל באמצעות :target ואימות שדות חובה באמצעות :user-invalid.
+   אין שימוש כלל בעיצוב אלמנט לפי מזהה (#id).
+   ========================================================================== */
+
+/* משתני CSS גלובליים לשמירה על צבעים, צללים ועיגול פינות אחיד */
+:root {
+  --bg-cream: #faf7f2;       /* צבע רקע שמנת בהיר לדפים */
+  --bg-card: #ffffff;        /* צבע רקע לבן לכרטיסים ותיבות */
+  --text-dark: #1f1b18;      /* צבע טקסט כהה לקריאות גבוהה */
+  --text-muted: #6c6259;     /* צבע טקסט משני אפור-חום */
+  --gold-accent: #b8925a;    /* צבע זהב שמפניה לכפתורים והדגשות */
+  --gold-hover: #9a7642;     /* צבע זהב כהה יותר במעבר עכבר */
+  --border-soft: #e8dfd3;    /* צבע גבול עדין לכרטיסים */
+  --error-red: #c62828;      /* צבע אדום להודעת שדה חובה */
+  --success-green: #2e7d32;  /* צבע ירוק להודעת הצלחה */
+  --shadow-soft: 0 8px 24px rgba(31, 27, 24, 0.06); /* צל רך */
+  --radius-lg: 16px;         /* עיגול פינות גדול */
+  --radius-md: 10px;         /* עיגול פינות בינוני */
+}
+
+/* איפוס שוליים פנימיים וחיצוניים וחישוב רוחב מדויק */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* גלילה חלקה בעת מעבר לקישור פנימי כמו אודות MAGNOLIA */
+html {
+  scroll-behavior: smooth;
+}
+
+/* עיצוב גוף הדף עם Flexbox אנכי לשמירה על Footer בתחתית */
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* אנימציית כניסה עדינה לתוכן הדפים */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* כותרת עליונה דביקה (Sticky) שנשארת בראש המסך בגלילה */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0.75rem 1.5rem;
+}
+
+/* יישור הלוגו ותפריט הניווט באמצעות Flexbox */
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* קישור הלוגו שמחזיר לדף הבית */
+.logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: transform 0.25s ease;
+}
+
+.logo-link:hover {
+  transform: scale(1.03);
+}
+
+/* תמונת הלוגו של MAGNOLIA */
+.logo-img {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* רשימת קישורי הניווט בראש הדף */
+.nav-list {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+
+/* עיצוב כל קישור בתפריט */
+.nav-link {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* הדגשת קישור במעבר עכבר או בדף הפעיל */
+.nav-link:hover,
+.nav-link.is-active {
+  background-color: #f2eadf;
+  color: var(--gold-hover);
+}
+
+/* האזור המרכזי של כל עמוד */
+.main-content {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3.5rem;
+  animation: fadeSlideUp 0.4s ease forwards;
+  
+}
+
+/* באנר פתיחה בדף הבית עם רקע מדורג */
+.hero-banner {
+  background: linear-gradient(135deg, #fffdf9 0%, #f3ebe0 100%);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 2.5rem;
+}
+
+.hero-title {
+  font-size: 2.15rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.hero-subtitle {
+  font-size: 1.08rem;
+  color: var(--text-muted);
+  max-width: 620px;
+  margin: 0 auto 1.75rem;
+}
+
+/* כפתור ראשי בצבע זהב */
+.btn-primary {
+  background-color: var(--gold-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary:hover {
+  background-color: var(--gold-hover);
+  transform: translateY(-1px);
+}
+
+/* כפתור משני עם מסגרת עדינה */
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-dark);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-secondary:hover {
+  background-color: #f2eadf;
+}
+
+.section-heading {
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.section-desc {
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+
+/* רשת כרטיסים רספונסיבית באמצעות CSS Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* כרטיס מוצר או קטגוריה */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(31, 27, 24, 0.1);
+}
+
+/* מסגרת לתמונה ביחס 1:1 עם מיקום יחסי */
+.card-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #f6f1e9;
+  overflow: hidden;
+}
+
+/* התאמת תמונת התכשיט ללא עיוות */
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.card:hover .card-img {
+  transform: scale(1.05);
+  filter: contrast(1.03);
+}
+
+/* תגית בפינת התמונה במיקום מוחלט (Position Absolute) */
+.card-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+}
+
+.card-body {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.45rem;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #f2ebe1;
+}
+
+.card-price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold-hover);
+}
+
+/* מקטע אודות MAGNOLIA בדף הבית */
+.about-section {
+  margin-top: 3.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow-soft);
+
+}
+
+.about-highlights {
+  list-style:none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.about-highlights li {
+  background-color: var(--bg-cream);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  border: 1px solid var(--border-soft);
+}
+
+/* חלון מוגדל (Modal) ב-CSS טהור באמצעות :target (ללא JavaScript) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 27, 24, 0.58);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 200;
+}
+
+/* כאשר לוחצים על מוצר, הקישור מפנה למזהה שלו ו-:target מציג את החלון */
+.modal-backdrop:target {
+  display: flex;
+}
+
+.modal-box {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  max-width: 780px;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+  animation: fadeSlideUp 0.25s ease forwards;
+}
+
+/* כפתור X לסגירת החלון (מחזיר ל-#top ומבטל את ה-:target) */
+.modal-close {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: #ffffff;
+  color: var(--text-dark);
+  text-decoration: none;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+}
+
+.modal-details {
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+/* תיבת מידע בעמוד סל הקניות */
+.cart-summary {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+/* טופס דף התשלום */
+.checkout-form {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  max-width: 680px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-soft);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.form-input {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: #fffdfa;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--gold-accent);
+}
+
+/* הודעת "זהו שדה חובה" מוסתרת כברירת מחדל */
+.field-error {
+  display: none;
+  color: var(--error-red);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* כאשר המשתמש מנסה לשלוח שדה ריק או יוצא משדה ריק, :user-invalid מציג את ההודעה */
+.form-input:user-invalid {
+  border-color: var(--error-red);
+  background-color: #fff8f8;
+}
+
+.form-input:user-invalid + .field-error {
+  display: block;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* תיבת אישור הזמנה */
+.success-box {
+  background-color: var(--bg-card);
+  border: 1px solid #c8e6c9;
+  border-radius: var(--radius-lg);
+  padding: 3rem 2rem;
+  text-align: center;
+  max-width: 560px;
+  margin: 2rem auto;
+  box-shadow: var(--shadow-soft);
+}
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background-color: #e8f5e9;
+  color: var(--success-green);
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* עמוד מוצר ייעודי עם תמונה גדולה וכפתור הוספה לסל */
+.product-page-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: var(--shadow-soft);
+  margin-top: 1rem;
+}
+
+.product-page-img {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  object-fit: cover;
+  background-color: #f6f1e9;
+}
+
+.product-page-details {
+  padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* כותרת תחתונה משותפת לכל דפי האתר */
+.site-footer {
+  background-color: #ffffff;
+  border-top: 1px solid var(--border-soft);
+  padding: 1.75rem 1.5rem;
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--text-dark);
+  text-decoration: none;
+}
+
+/* התאמה רספונסיבית למסכים קטנים (Media Query) */
+@media (max-width: 768px) {
+  .modal-box,
+  .product-page-card {
+    grid-template-columns: 1fr;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* שורה שמסדרת את שני עיגולי הצבע זה לצד זה */
+.color-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0.75rem 0;
+}
+
+/* עיצוב כל אפשרות צבע ככפתור בחירה עגול */
+.color-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 2px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+/* התמונה של הצבע בתוך העיגול */
+.color-option img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* הגדלה עדינה במעבר עכבר */
+.color-option:hover {
+  transform: scale(1.08);
+}
+
+/* סימון הצבע שנבחר (נראה כמו צ'קבוקס מסומן) */
+.color-option.is-selected {
+  border-color: #1f1b18;
+}
+
+/* סימן V קטן בפינה של הצבע המסומן */
+.color-option.is-selected::after {
+  content: "✓";
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #1f1b18;
+  color: #ffffff;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* הגדרת מסגרת התמונה: חותכת את השוליים בזמן ההגדלה */
+#zoom-box {
+  width: 400px;        /* רוחב המסגרת (אפשר לשנות לפי הצורך) */
+  max-width: 100%;     /* התאמה למסכים קטנים */
+  overflow: hidden;    /* מסתיר את מה שגולש מעבר למסגרת בזמן הזום */
+  border-radius: 16px; /* פינות מעוגלות למראה נקי */
+}
+
+/* הגדרת האנימציה של התמונה עצמה */
+.zoom-img {
+  width: 100%;
+  display: block;
+  /* מפעיל את האנימציה למשך 8 שניות, בתנועה חלקה, ולנצח (infinite) */
+  animation: slowZoom 8s ease-in-out infinite;
+}
+
+/* שלבי האנימציה: מתחיל בגודל רגיל, גדל לאט באמצע, וחוזר לגודל רגיל בסוף */
+@keyframes slowZoom {
+  0% {
+    transform: scale(1);    /* גודל רגיל בהתחלה */
+  }
+  50% {
+    transform: scale(1.18); /* הגדלה איטית של 18% באמצע */
+  }
+  100% {
+    transform: scale(1);    /* חזרה לגודל הרגיל בסוף */
+  }
+}
