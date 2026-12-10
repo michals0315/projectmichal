@@ -18,18 +18,18 @@
   <header class="site-header">
     <div class="header-inner">
       <!-- לחיצה על הלוגו מובילה לדף הבית -->
-      <a href="index.html" class="logo-link">
+      <a href="pages/home.html" target="page-frame" class="logo-link">
         <img src="images/logo.png" alt="לוגו Magnolia" class="logo-img" />
       </a>
       <!-- תפריט ניווט ראשי -->
       <nav aria-label="ניווט ראשי">
         <ul class="nav-list">
-          <li><a href="pages/necklaces.html" class="nav-link">שרשראות</a></li>
-          <li><a href="pages/bracelets.html" class="nav-link">צמידים</a></li>
-          <li><a href="pages/rings.html" class="nav-link">טבעות</a></li>
-          <li><a href="pages/about magnolia.html" class="nav-link">אודות Magnolia</a></li>
+          <li><a href="pages/necklaces.html" target="page-frame" class="nav-link">שרשראות</a></li>
+          <li><a href="pages/bracelets.html" target="page-frame" class="nav-link">צמידים</a></li>
+          <li><a href="pages/rings.html" target="page-frame" class="nav-link">טבעות</a></li>
+          <li><a href="pages/about magnolia.html" target="page-frame" class="nav-link">אודות Magnolia</a></li>
           <li>
-            <a href="pages/cart.html" class="nav-link">
+            <a href="pages/cart.html" target="page-frame" class="nav-link">
               <!-- סמל עגלת קניות בקו דק ואלגנטי -->
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -45,60 +45,15 @@
     </div>
   </header>
 
-  <!-- האזור המרכזי של הדף -->
-  <main class="main-content">
-    <!-- באנר פתיחה ראשי בדף הבית -->
-    <section class="hero-banner">
-      <h1 class="hero-title">תכשיטי Magnolia – הניצוץ הייחודי שלך</h1>
-      <p class="hero-subtitle">קולקציות כסף 925 וציפוי זהב בעיצובים עדכניים לכל אירוע.</p>
-      <a href="pages/necklaces.html" class="btn-primary">לצפייה בקולקציית התכשטים שלנו</a>
-    </section>
-
-    <!-- תצוגת קטגוריות ראשיות -->
-    <section>
-      <h2 class="section-heading">הקולקציות שלנו</h2>
-      <p class="section-desc">בחרו קטגוריה כדי לצפות בכל התכשיטים.</p>
-      <div class="cards-grid">
-        <a href="pages/necklaces.html" class="card">
-          <div class="card-img-wrap">
-            <img src="images/necklace.jpg" alt="שרשראות Magnolia" class="card-img" />
-            <span class="card-tag">שרשראות</span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">שרשראות</h3>
-            <p class="card-text">תליונים עדינים, שרשראות שכבות ודגמי כסף 925.</p>
-          </div>
-        </a>
-        <a href="pages/bracelets.html" class="card">
-          <div class="card-img-wrap">
-            <img src="images/bracelet.jpg" alt="צמידים Magnolia" class="card-img" />
-            <span class="card-tag">צמידים</span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">צמידים</h3>
-            <p class="card-text">צמידי צ'ארמס, טניס וחוליות בעיצוב אלגנטי.</p>
-          </div>
-        </a>
-        <a href="pages/rings.html" class="card">
-          <div class="card-img-wrap">
-            <img src="images/ring.jpg" alt="טבעות Magnolia" class="card-img" />
-            <span class="card-tag">טבעות</span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">טבעות</h3>
-            <p class="card-text">טבעות סוליטר, טבעות משובצות וטבעות כסף קלאסיות.</p>
-          </div>
-        </a>
-      </div>
-    </section>
-  </main>
+  <!-- כל תוכן העמודים נטען במסגרת הזו, בעוד שה-header וה-footer נשארים קבועים -->
+  <iframe class="page-frame" name="page-frame" src="pages/home.html" title="תוכן האתר"></iframe>
 
   <!-- כותרת תחתונה משותפת לכל דפי האתר -->
   <footer class="site-footer">
     <div class="footer-inner">
       <span>&copy; 2026 Magnolia תכשיטים. כל הזכויות שמורות.</span>
       <ul class="footer-links">
-        <li><a href="index.html#about">אודות Magnolia</a></li>
+        <li><a href="pages/about magnolia.html" target="page-frame">אודות Magnolia</a></li>
         <li><a href="mailto:contact@Magnolia.co.il">אימייל לשירות לקוחות</a></li>
         <li><a href="tel:097931800">טלפון: 09-7931800</a></li>
       </ul>

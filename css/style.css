@@ -137,6 +137,13 @@ body {
   
 }
 
+.page-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 75vh;
+  border: 0;
+}
+
 /* באנר פתיחה בדף הבית עם רקע מדורג */
 .hero-banner {
   background: linear-gradient(135deg, #fffdf9 0%, #f3ebe0 100%);
