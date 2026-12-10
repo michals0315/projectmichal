@@ -666,3 +666,51 @@ body {
     transform: scale(1);    /* חזרה לגודל הרגיל בסוף */
   }
 }
+/* שורה המסדרת את כותרת הגודל והכפתורים זה לצד זה */
+.size-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0.5rem 0 1rem;
+}
+
+.size-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* עיצוב כל קישור גודל (Small / Large) ככפתור */
+.size-option {
+  padding: 0.45rem 1rem;
+  border: 1px solid #e8dfd3;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #1f1b18;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+/* אפקט עדין במעבר עכבר */
+.size-option:hover {
+  border-color: #b8925a;
+}
+
+/* סימון הגודל הפעיל בעמוד הנוכחי */
+.size-option.is-selected {
+  background-color: #1f1b18;
+  color: #ffffff;
+  border-color: #1f1b18;
+}
+/* הוספת מיקום יחסי לכפתור כדי שסימן ה-V יישב בפינה */
+.size-option {
+  position: relative;
+}
+
+/* הוספת סימן ✓ קטן בפינה של הגודל שנבחר */
+.size-option.is-selected::after {
+  content: "✓";
+  margin-right: 6px;
+  font-size: 0.85rem;
+}
